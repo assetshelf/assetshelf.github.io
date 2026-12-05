@@ -335,3 +335,22 @@ a:hover { text-decoration: underline; }
   .meta-table th { width: 8.5em; }
   .header-inner { flex-direction: column; }
 }
+
+/* ---------- asset images (quoted from official pages) ---------- */
+
+.asset-figure { margin: 0 0 32px; }
+.asset-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+}
+.asset-figure figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+
+.asset-card-thumb { margin: 0 0 12px; }
+.asset-card-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+}
