@@ -1,0 +1,22 @@
+baseURL = "https://assetshelf.github.io/"
+locale = "ja"
+defaultContentLanguage = "ja"
+title = "Asset Shelf"
+enableRobotsTXT = true
+
+[params]
+  tagline = "3DCG素材の資料アーカイブ"
+  description = "Asset Shelfは、3DCG制作に使える素材・リグ・制作資料を公式配布情報に基づいて整理する資料アーカイブです。"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  creator = "creators"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
