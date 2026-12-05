@@ -1,0 +1,73 @@
+{{ define "main" }}
+<article class="page">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <div class="search-box">
+    <label class="search-label" for="search-input">キーワード</label>
+    <input id="search-input" type="search" placeholder="素材名、クリエイター、タグなどで検索" autocomplete="off">
+  </div>
+  <p id="search-status" class="search-status" role="status"></p>
+  <div id="search-results" class="asset-list"></div>
+</article>
+
+<script>
+(function () {
+  var input = document.getElementById('search-input');
+  var status = document.getElementById('search-status');
+  var results = document.getElementById('search-results');
+  var index = null;
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function render(items, query) {
+    if (!query) {
+      status.textContent = '';
+      results.innerHTML = '';
+      return;
+    }
+    status.textContent = items.length + ' 件見つかりました';
+    results.innerHTML = items.map(function (it) {
+      var cats = (it.categories || []).join(' / ');
+      var creator = (it.creators || [])[0] || '';
+      return '<article class="asset-card">' +
+        '<p class="asset-card-meta"><span class="asset-card-cat">' + escapeHtml(cats) + '</span>' +
+        '<span class="asset-card-date">' + escapeHtml(it.date || '') + '</span></p>' +
+        '<h3 class="asset-card-title"><a href="' + escapeHtml(it.url) + '">' + escapeHtml(it.title) + '</a></h3>' +
+        '<p class="asset-card-desc">' + escapeHtml(it.description || '') + '</p>' +
+        '<p class="asset-card-sub"><span>' + escapeHtml(creator) + '</span></p>' +
+        '</article>';
+    }).join('');
+  }
+
+  function search(query) {
+    if (!index) return;
+    var q = query.trim().toLowerCase();
+    if (!q) { render([], ''); return; }
+    var terms = q.split(/\s+/);
+    var hits = index.filter(function (it) {
+      var hay = [it.title, it.description, it.body,
+        (it.categories || []).join(' '),
+        (it.tags || []).join(' '),
+        (it.creators || []).join(' ')].join(' ').toLowerCase();
+      return terms.every(function (t) { return hay.indexOf(t) !== -1; });
+    });
+    render(hits, q);
+  }
+
+  fetch('{{ "index.json" | relURL }}')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      index = data;
+      var params = new URLSearchParams(location.search);
+      var q = params.get('q');
+      if (q) { input.value = q; search(q); }
+    })
+    .catch(function () { status.textContent = '検索インデックスを読み込めませんでした。'; });
+
+  input.addEventListener('input', function () { search(input.value); });
+})();
+</script>
+{{ end }}
