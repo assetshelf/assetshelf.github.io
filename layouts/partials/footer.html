@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <a href="{{ "/about/" | relURL }}">サイトについて</a>
+      <a href="{{ "/privacy/" | relURL }}">プライバシーポリシー</a>
+      <a href="{{ "/advertising/" | relURL }}">広告・アフィリエイトについて</a>
+      <a href="{{ "/contact/" | relURL }}">お問い合わせ</a>
+    </nav>
+    <p class="footer-note">掲載情報は各素材の公式配布ページの公表内容に基づきます。価格・利用条件は確認日時点のものです。利用前に公式配布ページで最新の条件をご確認ください。</p>
+    <p class="footer-copy">&copy; {{ now.Year }} {{ .Site.Title }}</p>
+  </div>
+</footer>
