@@ -1,0 +1,15 @@
+{{ $index := slice }}
+{{ range where .Site.RegularPages "Section" "assets" }}
+  {{ $index = $index | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "description" .Description
+      "categories" .Params.categories
+      "tags" .Params.tags
+      "creators" .Params.creators
+      "price" .Params.price
+      "date" (.Date.Format "2006-01-02")
+      "body" (.Plain | truncate 2000)
+  ) }}
+{{ end }}
+{{ $index | jsonify }}
