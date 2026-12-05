@@ -1,4 +1,5 @@
 <article class="asset-card">
+  {{ with .Params.image }}<p class="asset-card-thumb"><img src="{{ . }}" alt="" loading="lazy" referrerpolicy="no-referrer"></p>{{ end }}
   <p class="asset-card-meta">
     {{ with .GetTerms "categories" }}{{ with index . 0 }}<a class="asset-card-cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
     <span class="asset-card-date">{{ .Date.Format "2006-01-02" }}</span>
