@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="list-head">
+  <h1>{{ .Title }}</h1>
+</section>
+<ul class="term-index term-index-large">
+  {{ range .Data.Terms.ByCount }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span class="term-count">{{ .Count }}</span></li>
+  {{ end }}
+</ul>
+{{ end }}
