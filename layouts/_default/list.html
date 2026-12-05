@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="list-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="list-desc">{{ . }}</div>{{ end }}
+</section>
+<div class="asset-list">
+  {{ range .Pages.ByDate.Reverse }}
+    {{ partial "asset-card.html" . }}
+  {{ end }}
+</div>
+{{ end }}
