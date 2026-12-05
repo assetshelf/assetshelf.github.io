@@ -11,7 +11,7 @@ price: "無料"
 license: "CC BY（クレジット必須）"
 checked_at: "2026-12-04"
 verification: "公式配布情報のみ・実ファイル未検証"
-image: "https://studio.blender.org/files/public/thumbnail/3b/30/3b303fc95995d7cd754c92bfda2b63d1_m.webp"
+image: "https://images.weserv.nl/?url=studio.blender.org/files/public/thumbnail/3b/30/3b303fc95995d7cd754c92bfda2b63d1_m.webp"
 image_credit: "Blender Studio"
 image_permission: "公式画像を出典明記のうえ引用表示（CC BY）"
 ---
