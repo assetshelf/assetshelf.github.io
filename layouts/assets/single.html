@@ -1,0 +1,104 @@
+{{ define "main" }}
+{{ $cats := .GetTerms "categories" }}
+{{ $tags := .GetTerms "tags" }}
+{{ $creators := .GetTerms "creators" }}
+
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <ol>
+    <li><a href="{{ "/" | relURL }}">ホーム</a></li>
+    {{ with index $cats 0 }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+    <li aria-current="page">{{ .Title }}</li>
+  </ol>
+</nav>
+
+<article class="asset">
+  <header class="asset-head">
+    <h1 class="asset-title">{{ .Title }}</h1>
+    <p class="asset-lead">{{ .Description }}</p>
+  </header>
+
+  <table class="meta-table">
+    <tbody>
+      {{ with index $creators 0 }}
+      <tr>
+        <th scope="row">作者 / クリエイター</th>
+        <td><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></td>
+      </tr>
+      {{ end }}
+      {{ with .Params.source_url }}
+      <tr>
+        <th scope="row">配布元</th>
+        <td><a href="{{ . }}" target="_blank" rel="noopener">公式配布ページ</a></td>
+      </tr>
+      {{ end }}
+      {{ with .Params.affiliate_url }}
+      <tr>
+        <th scope="row">購入リンク</th>
+        <td><a href="{{ . }}" target="_blank" rel="sponsored noopener">購入ページ（広告：アフィリエイトリンク）</a></td>
+      </tr>
+      {{ end }}
+      {{ with .Params.price }}
+      <tr>
+        <th scope="row">価格</th>
+        <td>{{ . }}</td>
+      </tr>
+      {{ end }}
+      {{ with .Params.license }}
+      <tr>
+        <th scope="row">ライセンス</th>
+        <td>{{ . }}</td>
+      </tr>
+      {{ end }}
+      {{ with .Params.checked_at }}
+      <tr>
+        <th scope="row">確認日</th>
+        <td>{{ . }}</td>
+      </tr>
+      {{ end }}
+      {{ with .Params.verification }}
+      <tr>
+        <th scope="row">検証状態</th>
+        <td>{{ . }}</td>
+      </tr>
+      {{ end }}
+      <tr>
+        <th scope="row">公開日</th>
+        <td>{{ .Date.Format "2006-01-02" }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="asset-body">
+    {{ .Content }}
+  </div>
+
+  {{ if $tags }}
+  <div class="asset-tags">
+    <span class="asset-tags-label">タグ</span>
+    <ul>
+      {{ range $tags }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</article>
+
+{{ $current := . }}
+{{ $related := slice }}
+{{ range where .Site.RegularPages "Section" "assets" }}
+  {{ if ne .RelPermalink $current.RelPermalink }}
+    {{ $score := 0 }}
+    {{ if intersect (.Params.categories | default slice) ($current.Params.categories | default slice) }}{{ $score = add $score 2 }}{{ end }}
+    {{ $score = add $score (len (intersect (.Params.tags | default slice) ($current.Params.tags | default slice))) }}
+    {{ if gt $score 0 }}{{ $related = $related | append (dict "page" . "score" $score) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $related = first 4 (sort $related "score" "desc") }}
+{{ if $related }}
+<section class="related">
+  <h2 class="section-title">関連する素材</h2>
+  <div class="asset-list">
+    {{ range $related }}{{ partial "asset-card.html" .page }}{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
