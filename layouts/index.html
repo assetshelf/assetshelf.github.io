@@ -1,0 +1,46 @@
+{{ define "main" }}
+<section class="home-intro">
+  <h1 class="home-title">{{ .Site.Title }}</h1>
+  <p class="home-tagline">{{ .Site.Params.tagline }}</p>
+  <p class="home-desc">{{ .Site.Params.description }}</p>
+</section>
+
+<section class="home-section">
+  <div class="section-head">
+    <h2>最新の素材</h2>
+    <a class="section-more" href="{{ "/assets/" | relURL }}">素材一覧へ</a>
+  </div>
+  <div class="asset-list">
+    {{ range first 10 (where .Site.RegularPages "Section" "assets").ByDate.Reverse }}
+      {{ partial "asset-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+
+<section class="home-section">
+  <h2 class="section-title">カテゴリー</h2>
+  <ul class="term-index">
+    {{ range .Site.Taxonomies.categories.ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span class="term-count">{{ .Count }}</span></li>
+    {{ end }}
+  </ul>
+</section>
+
+<section class="home-section">
+  <h2 class="section-title">タグ</h2>
+  <ul class="term-index">
+    {{ range .Site.Taxonomies.tags.ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span class="term-count">{{ .Count }}</span></li>
+    {{ end }}
+  </ul>
+</section>
+
+<section class="home-section">
+  <h2 class="section-title">クリエイター</h2>
+  <ul class="term-index">
+    {{ range .Site.Taxonomies.creators.ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><span class="term-count">{{ .Count }}</span></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
