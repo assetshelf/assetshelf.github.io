@@ -11,7 +11,9 @@ price: "無料から任意の金額"
 license: "個別確認"
 checked_at: "2026-12-04"
 verification: "公式配布情報のみ・実ファイル未検証"
-image_permission: "未確認・転載不可として扱う"
+image: "https://storage.ko-fi.com/cdn/useruploads/display/be5ab9f9-616a-4e96-bdc9-0e2715911c82_jufufuthumbnail01.png"
+image_credit: "Crabnuts"
+image_permission: "公式画像を出典明記のうえ引用表示"
 ---
 ゲームキャラクターの既存モデルをBlender向けにリリグした素材を公開しているCrabnuts。Anby、Miyabi、Trigger、Ju Fufuなど、Zenless Zone Zeroのキャラクターを中心に複数のリグが並ぶ。
 
