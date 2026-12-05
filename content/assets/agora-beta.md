@@ -11,7 +11,9 @@ price: "無料"
 license: "商用利用・改変・再配布は未確認"
 checked_at: "2026-12-04"
 verification: "公式配布情報のみ・実ファイル未検証"
-image_permission: "未確認・転載不可として扱う"
+image: "https://cdn.agora.community/assets/8442606e-fa3d-4bbd-b9dc-1f08caf4dd6e/betablenderupload-watermarked_1728999014143_45nosw.jpg"
+image_credit: "Agora.Community"
+image_permission: "公式画像を出典明記のうえ引用表示"
 ---
 BetaはAgora.Studioが制作した二足歩行キャラクターのアニメーション練習用リグ。キャラクターデザイン、モデル制作、リギングを異なる担当者が手がけている。
 
