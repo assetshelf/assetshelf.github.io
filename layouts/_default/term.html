@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="list-head">
+  <p class="list-kicker">{{ .Data.Singular | title }}</p>
+  <h1>{{ .Title }}</h1>
+  <p class="list-count">{{ len .Pages }} 件</p>
+</section>
+<div class="asset-list">
+  {{ range .Pages.ByDate.Reverse }}
+    {{ partial "asset-card.html" . }}
+  {{ end }}
+</div>
+{{ end }}
