@@ -11,7 +11,9 @@ price: "無料"
 license: "個別素材の条件は未確認"
 checked_at: "2026-12-04"
 verification: "公式配布情報のみ・実ファイル未検証"
-image_permission: "未確認・転載不可として扱う"
+image: "https://studio.blender.org/files/public/thumbnail/b5/98/b598c1719ce3919976a3cfc654cbab95_m.webp"
+image_credit: "Blender Studio"
+image_permission: "公式画像を出典明記のうえ引用表示"
 ---
 SettlersはBlender Studioによるキャラクターリグ、環境素材、アニメーションシーンの公開プロジェクト。LunteやGabbyなどのキャラクターが制作ログとともに紹介されている。
 
