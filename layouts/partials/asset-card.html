@@ -1,0 +1,12 @@
+<article class="asset-card">
+  <p class="asset-card-meta">
+    {{ with .GetTerms "categories" }}{{ with index . 0 }}<a class="asset-card-cat" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+    <span class="asset-card-date">{{ .Date.Format "2006-01-02" }}</span>
+  </p>
+  <h3 class="asset-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p class="asset-card-desc">{{ .Description }}</p>
+  <p class="asset-card-sub">
+    {{ with .Params.creators }}<span>{{ index . 0 }}</span>{{ end }}
+    {{ with .Params.price }}<span class="sep">/</span><span>{{ . }}</span>{{ end }}
+  </p>
+</article>
