@@ -17,6 +17,13 @@
     <p class="asset-lead">{{ .Description }}</p>
   </header>
 
+  {{ with .Params.image }}
+  <figure class="asset-figure">
+    <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy" referrerpolicy="no-referrer">
+    <figcaption>画像出典：<a href="{{ $.Params.source_url }}" target="_blank" rel="noopener">公式配布ページ（{{ $.Params.image_credit }}）</a>から引用表示</figcaption>
+  </figure>
+  {{ end }}
+
   <table class="meta-table">
     <tbody>
       {{ with index $creators 0 }}
